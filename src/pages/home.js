@@ -1,29 +1,40 @@
 const { site, wa, services, projects } = require('../data'), { form, end } = require('../layout');
-const { jobs } = require('../parts');
-const kinetic = (t, start = 0, loose = false) => [...t].map((c, i) => c === ' ' ? ' ' : `<span class="c" style="--i:${start + i}${loose ? `;--r:${[-14, 9, -6, 12, -9, 5][i % 6]}deg` : ''}">${c}</span>`).join('');
+const wonky = t => [...t].map((c, i) => c === ' ' ? '&nbsp;' : `<span class="c" style="--w:${[58, 146, 74, 100, 150, 54, 136, 68, 120][i % 9]}%;--r:${[-7, 6, -4, 0, 8, -10, 9, -7, 0][i % 9]}deg">${c}</span>`).join('');
+const tape = (words, cls = '') => `<div class="tape ${cls}"><div>${Array(4).fill(words.map(w => `<span>${w}</span>`).join('')).join('')}</div></div>`;
+const steps = [['Talk', 'Tell us what’s broken. One short call, plain words.'], ['See', 'Get the plan, the screens and a fixed price before we build.'], ['Try', 'Open a new link every week. Break it. Tell us.'], ['Own', 'We launch it and hand over the code. It’s yours.']];
 module.exports = [{
-  path: '/', title: 'FIXIA | Websites, business software, SaaS and AI',
+  path: '/', title: 'FIXIA | Your business has bugs. We fix them.', scripts: ['/js/home.js'], bodyClass: 'home',
   description: 'FIXIA is an independent technology studio. We design and build websites, business software, SaaS platforms, AI tools and automation.',
   ld: [{ '@context': 'https://schema.org', '@type': 'ProfessionalService', name: 'FIXIA', url: site.url, logo: site.url + '/logo/fixia-icon.svg', image: site.url + '/assets/share.png', telephone: '+' + site.phone, email: site.email, sameAs: [site.instagram], areaServed: 'IN' }],
   body: `
-<section class="hero dark">${form('mark', 'data-from="scatter" data-scroll="1" data-zoom="3.2" data-x="-0.17"')}
-  <h1 class="d1"><span class="sr">Rough idea. Working form.</span><span aria-hidden="true">${kinetic('Rough idea.', 0, true)}</span><span aria-hidden="true">${kinetic('Working', 14)}<br>${kinetic('form.', 21)}</span></h1>
-  <div class="foot"><p class="lede">FIXIA is an independent technology studio. We design and build the websites, software and AI tools that businesses run on.</p>
-  <div class="acts"><a class="btn" href="/contact">Start a project</a><a class="btn alt" href="/work">See the work</a></div></div>
-</section>
-<section class="sec state"><div class="grid"><p data-words>Good software should feel like it was always part of the business.</p>
-  <div class="prose"><p>So we start with how your day works: who does what, where it slows down, what gets missed. Then we design the simplest thing that fixes it, and build it properly.</p><p>You work directly with the people making it. When it is finished, it belongs to you.</p><p><a class="link" href="/about">About the studio</a></p></div></div></section>
-<section class="sec dark"><div class="head"><h2 class="d2">What we make</h2><p class="lede dim">Choose one to see it take form.</p></div>
+<section class="boot dark" id="boot"><div class="pin">
+  <h1 class="sr">Your business has bugs. We fix them.</h1>
+  <div class="lay a"><p class="shout" aria-hidden="true"><span>Your business</span><span>has ${wonky('bugs.')}</span></p>
+    <div class="foot"><p class="lede">FIXIA builds websites, apps, software and AI for businesses that are done with the mess.</p><div class="acts"><button type="button" class="btn" id="squash">Squash the bug</button><a class="btn alt" href="/contact">Start a project</a></div></div></div>
+  <div class="lay b fire" id="flood"><p class="shout" aria-hidden="true"><span>We fix</span><span>them.</span></p>
+    <div class="foot"><p class="lede" aria-hidden="true">Fixed price. Weekly progress. Your code.</p><div class="acts"><a class="btn" href="/contact">Start a project</a><a class="btn alt" href="/work">See the work</a></div></div></div>
+  ${form('bug', 'data-from="scatter" data-zoom="3" data-x="0.42" data-y="-0.16"')}
+</div></section>
+
+<div class="tapes" aria-hidden="true">${tape(['Websites', 'Apps', 'Software', 'SaaS', 'AI', 'Automation'], 'one')}${tape(['No registers', 'No spreadsheet chaos', 'No “bhaiya, kal batata hoon”'], 'two')}</div>
+
+<section class="mess" id="mess"><div class="pin"><div class="txt"><h2 class="d1">Same business. Less mess.</h2><p class="lede dim">Scroll to clean it up.</p><div class="chips" id="pick" role="group" aria-label="Choose a business"></div></div>
+  <div class="desk"><div class="app" id="app"><div class="top"><b id="biz"></b><span class="count"><i></i><span id="left"></span></span></div><div id="rows"></div></div></div></div></section>
+
+<section class="reel dark" id="reel"><div class="pin"><div class="rh"><h2 class="d1">Already fixed</h2><p class="lede dim">Seven live projects. Open one and try it.</p></div>
+  <div class="rail" id="rail">${projects.map(p => `<a class="shot" href="/work/${p.id}"><div class="pic"><img class="big" src="/assets/projects/${p.id}-desktop.webp" width="1440" height="900" alt="" loading="lazy"><img class="small" src="/assets/projects/${p.id}-mobile.webp" width="480" height="1028" alt="" loading="lazy"></div><h3>${p.name}</h3><p class="dim">${p.kind}</p></a>`).join('')}<a class="shot all fire" href="/work"><span class="d2">See all the work</span></a></div></div></section>
+<div id="cur" aria-hidden="true">Open</div>
+
+<section class="sec"><h2 class="d1" style="margin-bottom:clamp(36px,5vw,80px)">What we fix it with</h2>
   <div class="show"><ul class="rows">${services.map(s => `<li><a href="/${s.slug}" data-morph="${s.form}">${s.short || s.name}<small>${s.line}</small></a></li>`).join('')}</ul>
-  <div class="stick">${form('web', 'data-zoom="3.3"')}<p class="say lede" aria-hidden="true"></p></div></div></section>
-<section class="sec"><div class="head"><h2 class="d2">Built and running</h2><p class="lede">Real projects for real businesses. Every one is live, so open it and try it.</p></div>
-  ${jobs(projects.slice(0, 4))}<p style="margin-top:clamp(56px,8vw,120px)"><a class="btn" href="/work">See all seven projects</a></p></section>
-<section class="sec grey"><div class="split"><div class="stack"><p class="tag">In development</p><h2 class="d2">Our own product, for gyms</h2><p class="lede dim">We are building a management system for gyms. If you run one, tell us what it should handle and help shape the first version.</p>
-  <div class="acts"><a class="btn" href="/products">See our products</a></div></div>${form('dumbbell', 'data-zoom="3.2"')}</div></section>
-<section class="sec"><div class="ask"><h2 class="d2">Not sure what you need?</h2><p class="lede">Tell us what you run. We will show you software ideas that suit it.</p>
+  <div class="stick dark">${form('web', 'data-zoom="3"')}<p class="say lede" aria-hidden="true"></p></div></div></section>
+
+<section class="deck"><h2 class="sr">How it works</h2>${steps.map(([a, b], i) => `<div class="step ${['dark', 'fire', 'paper', 'dark'][i]}"><span class="n" aria-hidden="true">${i + 1}</span><h3 data-stretch>${a}</h3><p class="lede">${b}</p></div>`).join('')}</section>
+
+<section class="sec"><div class="split"><div class="stack"><p class="tag">In development</p><h2 class="d2">Our own product, for gyms</h2><p class="lede dim">We are building a gym management system. Run a gym? Tell us what it should fix first.</p>
+  <div class="acts"><a class="btn" href="/products">See our products</a></div></div><div class="dark">${form('dumbbell', 'data-from="scatter" data-zoom="3.1"')}</div></div></section>
+<section class="sec dark"><div class="ask"><h2 class="d1">Can’t name the bug?</h2><p class="lede dim">Tell us what you run. We’ll show you what we could build.</p>
   <form id="homeDiscoveryForm" action="/results" method="get"><label class="sr" for="homeBizInput">What kind of business do you run?</label>
-  <div class="line"><input id="homeBizInput" name="biz" required maxlength="80" autocomplete="off" placeholder="A gym, a clinic, a shop"><button class="btn">Show ideas</button></div></form>
+  <div class="line"><input id="homeBizInput" name="biz" required maxlength="80" autocomplete="off" placeholder="I run a gym"><button class="btn">Show ideas</button></div></form>
   <div class="chips" style="grid-column:1/-1">${['Restaurant', 'Coaching centre', 'Clinic', 'Real estate', 'Retail shop'].map(x => `<a class="chip disc-chip" data-val="${x}" href="/results?biz=${encodeURIComponent(x)}">${x}</a>`).join('')}</div></div></section>
-<section class="sec" style="padding-top:0"><div class="head"><h2 class="d2">How it takes form</h2><p><a class="link" href="/process">The full process</a></p></div>
-  <ol class="steps"><li><h3>Listen</h3><div><p>A short call about your business, in plain words. No forms full of technical questions.</p></div></li><li><h3>Shape</h3><div><p>You see the plan, the screens and a fixed price before we build anything.</p></div></li><li><h3>Build</h3><div><p>You get a link every week. Try it, change your mind, tell us what is off.</p></div></li><li><h3>Hand over</h3><div><p>We launch it, train your team and give you the code.</p></div></li></ol></section>
 ${end()}` }];

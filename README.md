@@ -10,7 +10,7 @@ FIXIA is an independent technology studio that designs and builds websites, busi
 
 The FIXIA studio website: static pages, plain CSS and JavaScript, and three
 serverless functions on Vercel. No framework and no runtime libraries in the
-browser. The design direction is in [docs/design/future-form.md](docs/design/future-form.md).
+browser. The design direction is in [docs/design/direction.md](docs/design/direction.md).
 
 ## 2. Structure
 

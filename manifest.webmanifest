@@ -4,8 +4,8 @@
   "description": "Independent technology studio. Websites, business software, SaaS and AI.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#111512",
-  "theme_color": "#111512",
+  "background_color": "#050505",
+  "theme_color": "#050505",
   "icons": [
     {
       "src": "/logo/fixia-icon.svg",

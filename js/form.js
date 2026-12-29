@@ -1,7 +1,7 @@
 /* FIXIA signature: one field of blocks that takes different forms.
-   Plain WebGL2, no library. Forms are lists of blocks: [x, y, z, size, lime]. */
+   Plain WebGL2, no library. Forms are lists of blocks: [x, y, z, size, accent]. */
 (() => {
-  const N = 900;
+  const N = 1400;
   const still = matchMedia('(prefers-reduced-motion:reduce)').matches;
   let seed = 7;
   const rnd = () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646;
@@ -21,7 +21,31 @@
     .filter(([, y, z]) => Math.hypot(y, z) <= r);
   const turnX = (list, a) => list.map(([x, y, z, s, l]) => [x, y * Math.cos(a) - z * Math.sin(a), y * Math.sin(a) + z * Math.cos(a), s, l]);
 
+  // The bug: a pixel beetle seen from above.
+  const oval = (cx, cy, rx, ry, dome, step, paint) => {
+    const out = [];
+    for (let x = -rx; x <= rx; x += step) for (let y = -ry; y <= ry; y += step) {
+      const d = (x / rx) ** 2 + (y / ry) ** 2; if (d > 1) continue;
+      const top = Math.max(step, dome * Math.sqrt(1 - d));
+      for (let z = 0; z < top; z += step) if (z > top - step * 2 || d > 0.72) out.push([x + cx, y + cy, z, step * 0.9, paint(x, y)]);
+    }
+    return out;
+  };
+  const bug = () => {
+    const s = 0.125, spot = (x, y) => [[0.45, 0.35], [0.5, -0.4], [0.28, -0.85]].some(([a, b]) => Math.hypot(Math.abs(x) - a, y - b) < 0.17);
+    const out = [...oval(0, -0.3, 0.98, 1.2, 0.7, s, (x, y) => (Math.abs(x) < s * 0.6 || spot(x, y) ? 0 : 1)), ...oval(0, 1.02, 0.56, 0.36, 0.42, s, x => (Math.abs(x) > 0.3 ? 0 : 1))];
+    [-1, 1].forEach(m => {
+      [[0.55, 1.05, 1.35], [-0.2, 1.2, -0.25], [-0.9, 1.0, -1.7]].forEach(([y, x1, y1], n) => {
+        for (let i = 0; i <= 9; i++) { const k = i / 9, bend = Math.sin(k * 3.14) * (n === 1 ? 0.22 : 0.12); out.push([m * (0.85 + k * (x1 - 0.1)), y + (y1 - y) * k + bend, 0.12 + Math.sin(k * 3.14) * 0.3, 0.13, 0]); }
+      });
+      for (let i = 0; i < 6; i++) out.push([m * (0.2 + i * 0.1), 1.36 + i * 0.11 - i * i * 0.006, 0.25 + i * 0.03, 0.1, 0]);
+    });
+    const a = 0.5, c = Math.cos(a), d = Math.sin(a);
+    return turnX(out.map(([x, y, z, q, l]) => [(x * c - y * d) * 1.05, (x * d + y * c) * 1.05, (z - 0.2) * 1.05, q * 1.05, l]), -0.5);
+  };
+
   const FORMS = {
+    bug,
     scatter: () => Array.from({ length: N }, () => {
       const a = rnd() * 6.283, r = Math.sqrt(rnd());
       return [Math.cos(a) * r * 3.7, Math.sin(a) * r * 1.9, (rnd() - 0.5) * 3, 0.04 + rnd() * 0.15, rnd() < 0.09 ? 1 : 0];
@@ -84,7 +108,7 @@
 
   const VS = `#version 300 es
   in vec3 p; in vec3 n; in vec4 a; in float la; in vec4 b; in float lb; in vec4 r;
-  uniform float t, time, asp, ca, cb, zoom; uniform vec2 rot, off;
+  uniform float t, time, asp, ca, cb, zoom, wa, wb; uniform vec2 rot, off;
   out vec3 vn; out float vl; out float vz;
   mat3 ry(float a){float c=cos(a),s=sin(a);return mat3(c,0,-s,0,1,0,s,0,c);}
   mat3 rx(float a){float c=cos(a),s=sin(a);return mat3(1,0,0,0,c,s,0,-s,c);}
@@ -92,6 +116,7 @@
     float k=smoothstep(0.,1.,clamp(t*1.5-r.w*.5,0.,1.)), fly=sin(k*3.14159), ch=mix(ca,cb,k);
     vec3 c=mix(a.xyz,b.xyz,k)+(r.xyz-.5)*fly*1.5;
     c+=ch*.09*vec3(sin(time*.5+r.x*20.),cos(time*.4+r.y*20.),0.);
+    c+=mix(wa,wb,k)*smoothstep(1.15,1.7,length(c.xy))*vec3(.05*cos(time*14.+floor(c.y*3.)*2.),.09*sin(time*14.+floor(c.y*3.)*2.),.04);
     mat3 own=ry((ch*(r.x*6.28+time*.25))+fly*r.y*2.)*rx((ch*(r.y*6.28))+fly*r.x*2.);
     mat3 all=rx(rot.x)*ry(rot.y);
     vec3 w=all*(own*p*mix(a.w,b.w,k)+c);
@@ -99,12 +124,12 @@
     gl_Position=vec4(w.x*zoom/asp+off.x*-w.z,w.y*zoom+off.y*-w.z,(-w.z-8.5)*.12*-w.z,-w.z);
   }`;
   const FS = `#version 300 es
-  precision highp float; in vec3 vn; in float vl; in float vz; out vec4 o;
+  precision highp float; in vec3 vn; in float vl; in float vz; uniform float inv; out vec4 o;
   void main(){
     vec3 n=normalize(vn); float d=max(0.,dot(n,normalize(vec3(-.45,.75,.6)))), rim=max(0.,dot(n,normalize(vec3(.9,-.1,.25))));
-    vec3 sage=mix(vec3(.13,.16,.14),vec3(.70,.77,.71),pow(d,1.45))+rim*vec3(.07,.10,.07);
-    vec3 lime=mix(vec3(.33,.50,.07),vec3(.80,1.,.33),clamp(d*.75+.38,0.,1.));
-    o=vec4(mix(sage,lime,vl)*clamp(1.55-vz*.062,.55,1.),1.);
+    vec3 plain=mix(mix(vec3(.13),vec3(.95),pow(d,1.2)),mix(vec3(.0),vec3(.20),d),inv)+rim*.06;
+    vec3 fire=mix(mix(vec3(.52,.10,.02),vec3(1.,.31,.12),clamp(d*.75+.38,0.,1.)),mix(vec3(.66,.60,.58),vec3(1.),clamp(d+.25,0.,1.)),inv);
+    o=vec4(mix(plain,fire,vl)*clamp(1.55-vz*.062,.55,1.),1.);
   }`;
 
   function mount(host) {
@@ -117,7 +142,7 @@
     gl.attachShader(pr, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(pr);
     if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) { host.classList.remove('wait'); return; }
     host.prepend(cv); gl.useProgram(pr);
-    const U = {}; ['t', 'time', 'asp', 'ca', 'cb', 'zoom', 'rot', 'off'].forEach(k => (U[k] = gl.getUniformLocation(pr, k)));
+    const U = {}; ['t', 'time', 'asp', 'ca', 'cb', 'zoom', 'rot', 'off', 'wa', 'wb', 'inv'].forEach(k => (U[k] = gl.getUniformLocation(pr, k)));
     const at = k => gl.getAttribLocation(pr, k);
 
     const cube = [];
@@ -132,7 +157,7 @@
     const bufs = {}; const use = (name, a, l) => { gl.bindBuffer(gl.ARRAY_BUFFER, bufs[name] || (bufs[name] = buf(points(name)))); attr(a, 4, 20, 0, 1); attr(l, 1, 20, 16, 1); };
     gl.enable(gl.DEPTH_TEST); gl.enable(gl.CULL_FACE);
 
-    let to = host.dataset.form || 'mark', from = host.dataset.from || to, t = from === to || still ? 1 : 0, dur = 2400;
+    let to = host.dataset.form || 'mark', from = host.dataset.from || to, t = from === to || still ? 1 : 0, dur = 2400, held = false, inv = 0, size2 = 1;
     const bind = () => { use(from, 'a', 'la'); use(to, 'b', 'lb'); }; bind();
     let px = 0, py = 0, sx = 0, sy = 0, seen = false, raf = 0, last = 0, clock = 0, w = 0, h = 0;
     const base = +(host.dataset.zoom || 3.1), ox = +(host.dataset.x || 0), oy = +(host.dataset.y || 0);
@@ -142,11 +167,11 @@
     };
     function frame(now) {
       const gap = now - last || 16, dt = Math.min(50, gap); last = now; clock += dt / 1000; raf = 0;
-      if (t < 1) t = Math.min(1, t + Math.min(250, gap) / dur);
+      if (t < 1 && !held) t = Math.min(1, t + Math.min(250, gap) / dur);
       sx += (px - sx) * 0.05; sy += (py - sy) * 0.05;
       const narrow = Math.min(1, (w / h) / 1.08), scroll = host.dataset.scroll ? Math.min(1, Math.max(0, scrollY / innerHeight)) : 0;
       gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
-      gl.uniform1f(U.t, t); gl.uniform1f(U.time, clock); gl.uniform1f(U.asp, w / h); gl.uniform1f(U.zoom, base * narrow);
+      gl.uniform1f(U.t, t); gl.uniform1f(U.time, clock); gl.uniform1f(U.asp, w / h); gl.uniform1f(U.zoom, base * narrow * size2); gl.uniform1f(U.wa, from === 'bug' ? 1 : 0); gl.uniform1f(U.wb, to === 'bug' ? 1 : 0); gl.uniform1f(U.inv, inv);
       gl.uniform1f(U.ca, from === 'scatter' ? 1 : 0); gl.uniform1f(U.cb, to === 'scatter' ? 1 : 0);
       gl.uniform2f(U.rot, 0.16 + sy * 0.22 + scroll * 0.7, -0.42 + Math.sin(clock * 0.32) * 0.26 + sx * 0.45 + scroll * 1.5);
       gl.uniform2f(U.off, innerWidth > 860 ? ox : 0, innerWidth > 860 ? oy : 0);
@@ -158,6 +183,12 @@
       if (name === to || !FORMS[name]) return;
       from = t > 0.5 ? to : from; to = name; t = still ? 1 : 0; dur = 1100; bind(); wake();
     };
+    // Scroll control: step between two forms by hand. dark = 1 switches to the colours used on orange.
+    host.scrub = (a, b, k, dark = 0, zoom = 1) => {
+      if (a !== from || b !== to) { from = a; to = b; bind(); }
+      held = true; t = k; inv = dark; size2 = zoom; if (!raf) frame(performance.now());
+    };
+    host.dispatchEvent(new Event('ready'));
     cv.addEventListener('webglcontextlost', e => { e.preventDefault(); host.classList.remove('on', 'wait'); });
     new ResizeObserver(size).observe(host);
     new IntersectionObserver(e => { seen = e[0].isIntersecting; if (seen) wake(); }).observe(host);

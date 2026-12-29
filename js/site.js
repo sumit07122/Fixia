@@ -41,12 +41,16 @@
     rows.forEach(a => line.observe(a));
   }
 
+  // Type that stretches as it crosses the screen
+  const wide = still ? [] : all('[data-stretch]');
+
   // One scroll loop
   const nav = document.querySelector('.nav'); let last = 0, tick = false;
   const run = () => {
     tick = false; const y = scrollY, h = innerHeight;
     nav.classList.toggle('solid', y > 40);
     if (Math.abs(y - last) > 6) { nav.classList.toggle('up', y > last && y > h * 0.6); last = y; }
+    wide.forEach(el => { const r = el.getBoundingClientRect(); if (r.bottom > 0 && r.top < h) el.style.setProperty('--st', 50 + 100 * clamp((h - r.top) / (h * 0.7)) + '%'); });
     if (words.length) { const r = say.getBoundingClientRect(), p = clamp((h * 0.86 - r.top) / (h * 0.42 + r.height * 0.7)); words.forEach((w, i) => w.style.setProperty('--o', 0.16 + 0.84 * clamp(p * (words.length + 3) - i))); }
   };
   addEventListener('scroll', () => { if (!tick) { tick = true; requestAnimationFrame(run); } }, { passive: true });
