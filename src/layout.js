@@ -49,7 +49,7 @@ ${ld.map(x => `<script type="application/ld+json">${JSON.stringify(x).replace(/<
   <div><h2>Studio</h2><a href="/work">Work</a><a href="/services">Services</a><a href="/products">Products</a><a href="/process">Process</a><a href="/about">About</a></div>
   <div><h2>Plan</h2><a href="/ideas">Software ideas</a><a href="/calculator">Estimator</a><a href="/pricing">Pricing</a><a href="/faq">Questions</a></div>
   <div><h2>Contact</h2><a href="${wa('I would like to talk about a project.')}" target="_blank" rel="noopener">WhatsApp</a><a href="tel:+${site.phone}">${site.phoneText}</a><a href="mailto:${site.email}">${site.email}</a><a href="${site.instagram}" target="_blank" rel="noopener">Instagram</a></div>
-</div><p class="giant" aria-hidden="true" data-stretch>FIXIA</p><div class="base"><span>© 2026 FIXIA</span><span>${site.hours}</span></div></footer>
+</div><p class="giant" aria-hidden="true">FIXIA</p><div class="base"><span>© 2026 FIXIA</span><span>${site.hours}</span></div></footer>
 <script src="/analytics.js" defer></script><script src="/js/site.js" defer></script>${body.includes('data-form=') ? '<script src="/js/form.js" defer></script>' : ''}${scripts.map(s => `<script src="${s}" defer></script>`).join('')}
 </body>
 </html>

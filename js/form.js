@@ -116,7 +116,7 @@
     float k=smoothstep(0.,1.,clamp(t*1.5-r.w*.5,0.,1.)), fly=sin(k*3.14159), ch=mix(ca,cb,k);
     vec3 c=mix(a.xyz,b.xyz,k)+(r.xyz-.5)*fly*1.5;
     c+=ch*.09*vec3(sin(time*.5+r.x*20.),cos(time*.4+r.y*20.),0.);
-    c+=mix(wa,wb,k)*smoothstep(1.15,1.7,length(c.xy))*vec3(.05*cos(time*14.+floor(c.y*3.)*2.),.09*sin(time*14.+floor(c.y*3.)*2.),.04);
+    c+=mix(wa,wb,k)*smoothstep(1.15,1.7,length(c.xy))*vec3(.05*cos(time*7.+floor(c.y*3.)*2.),.09*sin(time*7.+floor(c.y*3.)*2.),.04);
     mat3 own=ry((ch*(r.x*6.28+time*.25))+fly*r.y*2.)*rx((ch*(r.y*6.28))+fly*r.x*2.);
     mat3 all=rx(rot.x)*ry(rot.y);
     vec3 w=all*(own*p*mix(a.w,b.w,k)+c);
@@ -173,10 +173,11 @@
       gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
       gl.uniform1f(U.t, t); gl.uniform1f(U.time, clock); gl.uniform1f(U.asp, w / h); gl.uniform1f(U.zoom, base * narrow * size2); gl.uniform1f(U.wa, from === 'bug' ? 1 : 0); gl.uniform1f(U.wb, to === 'bug' ? 1 : 0); gl.uniform1f(U.inv, inv);
       gl.uniform1f(U.ca, from === 'scatter' ? 1 : 0); gl.uniform1f(U.cb, to === 'scatter' ? 1 : 0);
-      gl.uniform2f(U.rot, 0.16 + sy * 0.22 + scroll * 0.7, -0.42 + Math.sin(clock * 0.32) * 0.26 + sx * 0.45 + scroll * 1.5);
+      gl.uniform2f(U.rot, 0.16 + sy * 0.22 + scroll * 0.7, -0.42 + Math.min(1, clock / 2) * 0.1 + sx * 0.45 + scroll * 1.5);
       gl.uniform2f(U.off, innerWidth > 860 ? ox : 0, innerWidth > 860 ? oy : 0);
       gl.drawArraysInstanced(gl.TRIANGLES, 0, 36, N);
-      if (seen && !still && !document.hidden) raf = requestAnimationFrame(frame);
+      const moving = t < 1 && !held || from === 'bug' && t < 1 || to === 'bug' || to === 'scatter' || clock < 2.2 || Math.abs(px - sx) + Math.abs(py - sy) > 0.004;
+      if (seen && !still && moving && !document.hidden) raf = requestAnimationFrame(frame);
     }
     const wake = () => { if (!raf) { last = performance.now(); raf = requestAnimationFrame(frame); } };
     host.morph = name => {
@@ -193,7 +194,7 @@
     new ResizeObserver(size).observe(host);
     new IntersectionObserver(e => { seen = e[0].isIntersecting; if (seen) wake(); }).observe(host);
     document.addEventListener('visibilitychange', () => { if (!document.hidden && seen) wake(); });
-    if (matchMedia('(hover:hover)').matches) addEventListener('pointermove', e => { px = e.clientX / innerWidth * 2 - 1; py = e.clientY / innerHeight * 2 - 1; }, { passive: true });
+    if (matchMedia('(hover:hover)').matches) addEventListener('pointermove', e => { px = e.clientX / innerWidth * 2 - 1; py = e.clientY / innerHeight * 2 - 1; if (seen && !still) wake(); }, { passive: true });
     size(); host.classList.remove('wait'); host.classList.add('on');
   }
 

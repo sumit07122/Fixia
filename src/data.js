@@ -61,41 +61,59 @@ const services = [
 
 // Only what can be seen on the live projects. No figures or quotes without proof.
 const projects = [
-  { id: 'oneshot', name: 'One Shot', url: 'https://oneshot-livid.vercel.app/', sector: 'Snooker and gaming club', kind: 'Business software',
+  { id: 'oneshot', ground: '#ff4a1c', shots: [1, 1], name: 'One Shot', url: 'https://oneshot-livid.vercel.app/', sector: 'Snooker and gaming club', kind: 'Business software',
     line: 'One screen that runs a snooker club: tables, billing, staff and daily cash.',
     need: 'A club floor changes by the minute. Tables start and stop, snacks are ordered mid-game, and it all has to end up on the right bill.',
     did: 'We built CueDesk, a management system for the club. The home screen shows every table live, with its rate and status. Everything else follows from that view.',
     parts: [['Live tables', 'Start, track and close a session for each table.'], ['Billing and POS', 'Table time and food orders on one bill.'], ['Menu and stock', 'Manage what the counter sells.'], ['Expenses and daily close', 'Record spending and settle the day.'], ['Customers and staff', 'Keep details, dues and roles in one place.']] },
-  { id: 'himalaya-escape', name: 'Himalayan Escape', url: 'https://himalaya-escape.vercel.app/', sector: 'Student travel', kind: 'Booking website',
+  { id: 'himalaya-escape', ground: '#171717', shots: [3, 2], name: 'Himalayan Escape', url: 'https://himalaya-escape.vercel.app/', sector: 'Student travel', kind: 'Booking website',
     line: 'A six-day trip that students can explore, reserve and carry in their pocket.',
     need: 'A group trip has many moving parts: the plan, the price, the bus and who is sitting where. Students needed one place for all of it.',
     did: 'We designed a site that sells the journey first, then makes reserving simple. Travellers see the route day by day, check the weather and choose a seat.',
     parts: [['Seat selection', 'Pick from a map of the 46-seat bus.'], ['Day-by-day plan', 'The full route from Mathura to Manali and Kasol.'], ['Mountain weather', 'Current conditions for both stops.'], ['Group saving', 'Bring four friends and see the discount.'], ['Boarding pass', 'A digital pass for each booking.']] },
-  { id: 'flexora', name: 'Flexora', url: 'https://flexora-ivory.vercel.app/', sector: 'Fashion', kind: 'Online store',
+  { id: 'flexora', ground: '#ff4a1c', shots: [3, 2], name: 'Flexora', url: 'https://flexora-ivory.vercel.app/', sector: 'Fashion', kind: 'Online store',
     line: 'An online store for streetwear and gymwear that feels like a lookbook.',
     need: 'Flexora sells two moods, everyday comfort and training. The store had to give each its own space without splitting the brand.',
     did: 'We built an editorial storefront with large photography and clear routes into each collection.',
     parts: [['Two collections', 'Luxury casual and gymwear, each with its own entry.'], ['Lookbook layout', 'Photography leads and the interface stays quiet.'], ['Product browsing', 'Categories for jackets, tees and performance wear.'], ['Athlete Zone', 'A space for the community around the brand.']] },
-  { id: 'pradeep-classes', name: 'Pradeep Classes', url: 'https://pradeepclasses.in/', sector: 'Education', kind: 'Institute website',
+  { id: 'pradeep-classes', ground: '#e6e6e6', shots: [3, 2], name: 'Pradeep Classes', url: 'https://pradeepclasses.in/', sector: 'Education', kind: 'Institute website',
     line: 'Courses, results and admissions for a coaching institute, in Hindi and English.',
     need: 'Parents choosing a coaching institute want to see courses, teachers and results before they visit, in the language they prefer.',
     did: 'We built a bilingual site that answers those questions in order and leads to an admission enquiry.',
     parts: [['Hindi and English', 'Switch the language from any page.'], ['Courses', 'Navodaya, Sainik School and foundation batches.'], ['Results and faculty', 'Who teaches, and how students did.'], ['Admissions', 'A clear enquiry route for new families.']] },
-  { id: 'matrix-gym', name: 'The Matrix Gym', url: 'https://www.matrixgym.in/', sector: 'Fitness', kind: 'Brand website',
+  { id: 'matrix-gym', ground: '#ff4a1c', shots: [3, 2], name: 'The Matrix Gym', url: 'https://www.matrixgym.in/', sector: 'Fitness', kind: 'Brand website',
     line: 'A loud, high-contrast site for a gym that takes training seriously.',
     need: 'The gym had a strong character on the floor and needed the same energy online.',
     did: 'We built a dark, type-led site that moves quickly from attitude to information: programs, trainers, prices and how to join.',
     parts: [['Programs', 'Training options explained by goal.'], ['Trainers', 'Meet the coaches before the first visit.'], ['Pricing', 'Membership options in plain view.'], ['Join now', 'A direct route to the gym’s team.']] },
-  { id: 'balaji-properties', name: 'Balaji Properties', url: 'https://balajipropertiess.vercel.app/', sector: 'Real estate', kind: 'Property website',
+  { id: 'balaji-properties', ground: '#e6e6e6', shots: [3, 2], name: 'Balaji Properties', url: 'https://balajipropertiess.vercel.app/', sector: 'Real estate', kind: 'Property website',
     line: 'Plots, flats and land in Mathura and Vrindavan, easier to search and compare.',
     need: 'Property buyers start with a place, a type and a budget. The site needed to start there too.',
     did: 'We built a property site with search at the front and a simple way to book a conversation.',
     parts: [['Property search', 'Filter by location, type and budget.'], ['Categories', 'Villas, penthouses, land and plots.'], ['Consultations', 'Ask for a call with an advisor.'], ['Gallery and articles', 'More context for buyers from other cities.']] },
-  { id: 'rocket-147', name: 'Rocket 147', url: 'https://rocket-147.vercel.app/', sector: 'Sports venue', kind: 'Interactive website',
+  { id: 'rocket-147', ground: '#171717', shots: [3, 2], name: 'Rocket 147', url: 'https://rocket-147.vercel.app/', sector: 'Sports venue', kind: 'Interactive website',
     line: 'A snooker club site that opens on a 3D table and ends with a booking.',
     need: 'The club wanted people to feel the game before reading about it, and then reserve a table.',
     did: 'We built an interactive opening around a 3D snooker table, followed by the practical details.',
     parts: [['3D opening', 'A snooker table that sets the scene.'], ['Table booking', 'Choose and reserve a preferred table.'], ['Tournaments', 'Local competitions and how to take part.'], ['Cafe', 'Food and drinks at the club.']] },
+];
+
+// FIXIA's own product. Facts come from its public page: fixia-gms.vercel.app
+const gym = {
+  name: 'FIXIA GMS', url: 'https://fixia-gms.vercel.app/', trial: 'https://fixia-gms.vercel.app/auth/signup',
+  screens: [['today', 'Today', 'Who is in, what came in, who to call'], ['renewals', 'Renewals', 'Plans that end soon'], ['payments', 'Payments', 'Fees to your own UPI'], ['member', 'Member app', 'Card, days left and check-in'], ['workout', 'Workouts', 'Plans from the trainer']],
+  points: [['See who to call', 'Plans ending soon, fees owed and payments to confirm, ready each morning.'], ['Fees go to your UPI', 'FIXIA never holds the money and takes no cut.'], ['An app for every member', 'It opens from a link, so there is nothing to install from a store.'], ['Logins for the team', 'Reception, managers and trainers see only what they need.']],
+  plans: [['Starter', '₹999', 'Up to 150 members, 1 branch'], ['Growth', '₹1,499', 'Up to 500 members, 2 branches'], ['Pro', '₹2,499', 'Up to 1,500 members, 5 branches']],
+};
+
+// Ideas shown on the homepage. slug and idea match entries in ideas-data.js
+const concepts = [
+  { slug: 'restaurants', idea: 'rest-qr-order', name: 'Order from the table', who: 'Restaurants', line: 'Guests scan, choose and order. The kitchen sees it at once.', mini: '<p><b>Paneer tikka</b><span>2</span></p><p><b>Masala dosa</b><span>1</span></p><p class="hot"><b>Send to kitchen</b><span>Table 6</span></p>' },
+  { slug: 'clinics', idea: 'med-queue-display', name: 'A calmer waiting room', who: 'Clinics', line: 'Patients see their token number and how long is left.', tone: 'o', mini: '<b>Now seeing</b><p class="big">14</p><p><b>Next</b><span>15, 16, 17</span></p>' },
+  { slug: 'retail', idea: 'ret-khata', name: 'Khata that remembers', who: 'Shops', line: 'Credit, part payments and reminders in one ledger.', mini: '<p><b>Sharma ji</b><span>₹2,400 due</span></p><p><b>Anita</b><span>Paid</span></p><p class="hot"><b>Send reminder</b><span>UPI link</span></p>' },
+  { slug: 'salons', idea: 'sal-chair-booking', name: 'Book the chair', who: 'Salons', line: 'Clients pick a stylist and a free slot themselves.', tone: 'o', mini: '<b>Today with Riya</b><div class="cells"><i>10:00</i><i class="hot">10:30</i><i>11:00</i><i>11:30</i><i>12:00</i><i>1:00</i><i class="hot">1:30</i><i>2:00</i></div>' },
+  { slug: 'automobile', idea: 'auto-bay-tracker', name: 'Where is my car?', who: 'Garages', line: 'Owners follow the repair without calling you.', mini: '<p><b>Checked in</b><span>9:10</span></p><p><b>Parts fitted</b><span>12:40</span></p><p class="hot"><b>Final test</b><span>Now</span></p>' },
+  { slug: 'events', idea: 'evt-interactive-seating', name: 'Plan every seat', who: 'Events', line: 'Arrange tables and guests, then share the plan.', tone: 'o', mini: `<div class="seats">${Array.from({ length: 45 }, (_, i) => `<i${[3, 4, 12, 13, 14, 22, 31, 32, 40].includes(i) ? ' class="hot"' : ''}></i>`).join('')}</div>` },
 ];
 
 const faqs = [
@@ -107,7 +125,7 @@ const faqs = [
   ['Can you connect the tools we already use?', 'Often, yes. We work with WhatsApp, Razorpay, Stripe, Google Sheets and Tally, among others. We check your exact setup before we promise anything.'],
   ['What if we want changes along the way?', 'Small adjustments are normal. If you want something beyond the agreed scope, we quote it separately and wait for your approval.'],
   ['What happens after launch?', 'You get 30 days of bug fixes and help for your team. After that, ongoing support is optional.'],
-  ['What will we pay every month?', 'There is no monthly licence fee to FIXIA. You pay your own domain, hosting and message costs directly to those companies. See <a href="/pricing">typical costs</a>.'],
+  ['What will we pay every month?', 'For custom projects, there is no monthly licence fee to FIXIA. You pay your own domain, hosting and message costs directly to those companies. Our own gym product is a monthly subscription. See <a href="/pricing">typical costs</a>.'],
   ['How do we stay in touch?', 'On WhatsApp or Slack, directly with the people building your project. You get a link to try the work every week.'],
 ];
-module.exports = { site, wa, services, projects, faqs };
+module.exports = { site, wa, services, projects, faqs, gym, concepts };

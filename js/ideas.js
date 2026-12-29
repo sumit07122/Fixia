@@ -42,5 +42,5 @@
   $('backToIndustriesBtn').addEventListener('click', () => { view.hidden = true; history.replaceState(null, '', location.pathname); go($('industries')); $('industrySearchInput').focus({ preventScroll: true }); });
   industries();
   const want = new URLSearchParams(location.search).get('industry') || decodeURIComponent(location.hash.slice(1));
-  if (want && data.some(d => d.slug === want || d.id === want)) select(want);
+  if (want && data.some(d => d.slug === want || d.id === want)) { select(want); const idea = new URLSearchParams(location.search).get('idea'); if (idea) detail(idea); }
 })();

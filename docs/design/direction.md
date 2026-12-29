@@ -1,10 +1,11 @@
 # FIXIA design direction: bugs, fixed
 
 ## Idea
-FIXIA has "fix" in its name. So the site opens with a bug: a pixel beetle made
-of 3D blocks, crawling on black. Scroll, or press "Squash the bug", and it
-bursts, orange floods the screen, and the same blocks rebuild as the FIXIA
-mark. The blocks then take a new form for each service.
+FIXIA has "fix" in its name. So the site opens
+with a bug: a pixel beetle made of 3D blocks, on black. Press "Squash the bug",
+or wait a moment, and it bursts, orange floods the screen, and the same blocks
+rebuild as the FIXIA mark. It plays once. The blocks then take a new form for
+each service.
 
 - Line: **Your business has bugs. We fix them.**
 - Closing question: **What's bugging you?**
@@ -24,14 +25,24 @@ mark. The blocks then take a new form for each service.
 - Square edges, 12 columns, hairlines only between list rows.
 
 ## Motion rules
-1. Bug to mark: the opening scene.
-2. Mess to app: handwritten notes snap into a working screen.
-3. The project reel moves sideways with the page on computers, by swipe on phones.
-4. Giant words stretch as they cross the screen.
-5. Pages wipe up into the next one where the browser supports it.
+Motion is the exception. Only these move:
+1. The opening, once.
+2. Before and after notes, once on arrival and then by button.
+3. The 3D blocks when a service is chosen.
 
-Reading sections stay still. Reduced motion shows finished states. The 3D is
-plain WebGL2 with no library, pauses off screen, and falls back to an SVG.
+No scroll-locked scenes, looping text, custom cursors or moving buttons.
+Reduced motion shows finished states. The 3D is plain WebGL2 with no library,
+stops drawing when nothing changes, and falls back to an SVG.
+
+## Layout rules
+New layouts start from the phone and add columns from 700, 861 and 1100px.
+Content stops widening at 1720px. Lists of phones and ideas swipe on small
+screens and become grids on large ones. Check 320px to 2560px and landscape.
+
+## Images
+Project screens are captured from the live sites at 1440px and 390px, saved as
+WebP in two sizes: `{id}-d1..3` for computers, `{id}-m1..2` for phones.
+`gym-*` are screens from the FIXIA GMS public page.
 
 ## Pages
 | Page | Job | Opening form |
@@ -39,7 +50,7 @@ plain WebGL2 with no library, pauses off screen, and falls back to an SVG.
 | Home | Say what FIXIA does, prove it, start a conversation | Bug to mark |
 | Work + 7 project pages | Show real, open-able projects | None: the work is the image |
 | Services + 7 service pages | Help people find the right thing to build | One form per service |
-| Products | Gym system in development, plus free planning tools | Dumbbell |
+| Products | FIXIA GMS with real screens and prices, next ideas, planning tools | None: the app screens are the image |
 | Process | What happens, in order | Loop |
 | Studio (`/about`) | Who you work with and what we promise | Mark |
 | Pricing | How price works, outside costs | None |

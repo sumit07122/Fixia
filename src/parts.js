@@ -1,5 +1,10 @@
-const pic = (p, lazy = true) => `<div class="pic"><div class="cut"><img class="big" src="/assets/projects/${p.id}-desktop.webp" width="1440" height="900" alt="" ${lazy ? 'loading="lazy"' : ''}></div><img class="small" src="/assets/projects/${p.id}-mobile.webp" width="480" height="1028" alt="" loading="lazy"></div>`;
-const jobs = list => `<div class="jobs">${list.map(p => `<a class="job" href="/work/${p.id}">${pic(p)}<div class="cap"><h3>${p.name}</h3><p><span class="dim">${p.kind}</span><br>${p.line}</p></div></a>`).join('')}</div>`;
-const facts = (list, tag = 'dl') => `<dl class="facts">${list.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>`;
+const img = (id, kind, n, { alt = '', cls = '', sizes = '100vw', lazy = true } = {}) => {
+  const base = `/assets/projects/${id}-${kind}${n}`, load = lazy ? 'loading="lazy" decoding="async"' : 'fetchpriority="high"';
+  return kind === 'd' ? `<img class="${cls}" src="${base}-1440.webp" srcset="${base}-720.webp 720w, ${base}-1440.webp 1440w" sizes="${sizes}" width="1440" height="900" alt="${alt}" ${load}>` : `<img class="${cls}" src="${base}-480.webp" width="480" height="1039" alt="${alt}" ${load}>`;
+};
+const plates = (list, tag = 'h3') => `<div class="plates">${list.map((p, i) => `<a class="plate" href="/work/${p.id}"><div class="stagebox" style="--g:${p.ground}">${img(p.id, 'd', 1, { cls: 'd', sizes: i ? '(min-width:700px) 50vw, 105vw' : '(min-width:700px) 72vw, 105vw' })}${img(p.id, 'm', 1, { cls: 'm' })}</div><div class="cap"><${tag}>${p.name}</${tag}><p><span class="dim">${p.kind}</span><br>${p.line}</p></div></a>`).join('')}</div>`;
+const facts = list => `<dl class="facts">${list.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>`;
 const accordion = list => list.map(([q, a]) => `<details><summary>${q}</summary><div><p>${a}</p></div></details>`).join('');
-module.exports = { pic, jobs, facts, accordion };
+const phones = (list, five) => `<div class="phones${five ? ' five' : ''}" tabindex="0" role="group" aria-label="Screens from FIXIA GMS">${list.map(([f, a, b]) => `<figure><img src="/assets/products/gym-${f}.webp" width="560" height="1098" alt="${a} screen: ${b.toLowerCase()}" loading="lazy" decoding="async"><figcaption>${a}</figcaption></figure>`).join('')}</div>`;
+const ideaCards = list => `<div class="ideas" tabindex="0" role="group" aria-label="Software ideas">${list.map(c => `<a class="ic" href="/ideas?industry=${c.slug}&amp;idea=${c.idea}"><div class="mini ${c.tone || ''}" aria-hidden="true">${c.mini}</div><div class="txt"><span class="dim">${c.who}</span><h3>${c.name}</h3><p>${c.line}</p></div></a>`).join('')}</div>`;
+module.exports = { img, plates, facts, accordion, phones, ideaCards };
