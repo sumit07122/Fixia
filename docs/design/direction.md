@@ -25,14 +25,15 @@ each service.
 - Square edges, 12 columns, hairlines only between list rows.
 
 ## Motion rules
-Motion is the exception. Only these move:
-1. The opening, once.
-2. Before and after notes, once on arrival and then by button.
-3. The 3D blocks when a service is chosen.
+Scroll drives the story. Each scene shows one thing:
+1. The bug bursts, orange floods in, the FIXIA mark is built.
+2. Each project gets a full screen. The real site scrolls inside a laptop and a phone.
+3. Handwritten notes become a tidy app.
+4. The gym app screens fan out.
+5. Four giant words stretch: Talk, See, Try, Own.
 
-No scroll-locked scenes, looping text, custom cursors or moving buttons.
-Reduced motion shows finished states. The 3D is plain WebGL2 with no library,
-stops drawing when nothing changes, and falls back to an SVG.
+Tapes are the only looping motion. Reading sections stay still. Reduced motion
+shows finished states. The 3D is plain WebGL2 with no library.
 
 ## Layout rules
 New layouts start from the phone and add columns from 700, 861 and 1100px.
@@ -40,14 +41,17 @@ Content stops widening at 1720px. Lists of phones and ideas swipe on small
 screens and become grids on large ones. Check 320px to 2560px and landscape.
 
 ## Images
-Project screens are captured from the live sites at 1440px and 390px, saved as
-WebP in two sizes: `{id}-d1..3` for computers, `{id}-m1..2` for phones.
-`gym-*` are screens from the FIXIA GMS public page.
+Never show a flat screenshot on its own. Projects appear in `scene()` from
+`src/parts.js`, on a ground colour taken from the client's own site.
+`{id}-long-d` and `{id}-long-m` are tall captures of the best sections of each
+live site, with popups and floating widgets hidden. One Shot uses a single
+screen because its live page shows club data. `gym-*` are app screens from the
+FIXIA GMS public page.
 
 ## Pages
 | Page | Job | Opening form |
 |---|---|---|
-| Home | Say what FIXIA does, prove it, start a conversation | Bug to mark |
+| Home | Say what FIXIA does, prove it, start a conversation | Bug to mark, then project scenes |
 | Work + 7 project pages | Show real, open-able projects | None: the work is the image |
 | Services + 7 service pages | Help people find the right thing to build | One form per service |
 | Products | FIXIA GMS with real screens and prices, next ideas, planning tools | None: the app screens are the image |
