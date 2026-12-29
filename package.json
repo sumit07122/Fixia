@@ -12,6 +12,6 @@
     "pages": "node src/build.js"
   },
   "dependencies": {
-    "@neondatabase/serverless": "^0.10.4"
+    "@neondatabase/serverless": "^1.2.2"
   }
 }
