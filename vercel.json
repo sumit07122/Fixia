@@ -95,5 +95,19 @@
       "destination": "/work",
       "permanent": true
     }
-  ]
+  ],
+  "crons": [
+    {
+      "path": "/api/daily",
+      "schedule": "23 3 * * *"
+    }
+  ],
+  "functions": {
+    "api/telegram.js": {
+      "maxDuration": 60
+    },
+    "api/daily.js": {
+      "maxDuration": 60
+    }
+  }
 }
