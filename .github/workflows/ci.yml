@@ -98,6 +98,9 @@ jobs:
       - name: Check Internal Links
         run: node scripts/check-links.js
 
+      - name: Test Enquiry Bot
+        run: node scripts/test-bot.js
+
       # -------------------------------------------------------------
       # 4. CRITICAL HTML & ASSET CHECK
       # -------------------------------------------------------------

@@ -43,8 +43,15 @@ npm test          # pages up to date, inline scripts, internal links
 
 The contact form stores enquiries in PostgreSQL. Set `DATABASE_URL` in Vercel.
 Without it the form tells people it could not save and offers WhatsApp.
-Optional: `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID` for alerts, and
-`GEMINI_API_KEY` for AI-written ideas.
+Optional: `GEMINI_API_KEY` for AI-written ideas.
+
+### Telegram assistant
+
+One bot tells the owner about new enquiries, answers `/new`, `/today`, `/week`,
+`/find` and `/sites`, and sends a summary each morning. It only answers the
+chat in `TELEGRAM_CHAT_ID`. It needs `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`,
+`TELEGRAM_WEBHOOK_SECRET` and `CRON_SECRET` in Vercel. Code: `api/telegram.js`,
+`api/daily.js` and `api/_lib/`. Watched sites are listed in `api/_lib/sites.js`.
 
 ---
 

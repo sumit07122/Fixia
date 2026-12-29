@@ -12,6 +12,7 @@ const path = require('path');
 const os = require('os');
 const https = require('https');
 const crypto = require('crypto');
+const { notifyLead } = require('./_lib/telegram');
 
 // Rate Limiter: max 15 inquiries per IP per 10 minutes
 const rateLimits = new Map();
@@ -188,51 +189,6 @@ async function saveToPostgres(inquiry) {
     const safeError = dbErr.code ? `Postgres error code: ${dbErr.code}` : (dbErr.message || 'Database query error');
     return { attempted: true, saved: false, error: safeError };
   }
-}
-
-// Dispatch optional Telegram notification
-async function dispatchTelegramNotification(inquiry) {
-  const token = process.env.TELEGRAM_BOT_TOKEN;
-  const chatId = process.env.TELEGRAM_CHAT_ID;
-  if (!token || !chatId) return;
-
-  const msg = [
-    `*🚀 New FIXIA Problem Brief*`,
-    `*Client:* ${inquiry.name} (${inquiry.business || 'N/A'})`,
-    `*Contact:* ${inquiry.whatsapp || inquiry.email}`,
-    `*Business Type:* ${inquiry.businessType || 'N/A'}`,
-    `*Focus:* ${inquiry.focus || 'Custom Solution'}`,
-    `*Scope:* ${inquiry.budget} · ${inquiry.timeline}`,
-    `*Problem:*`,
-    `_${inquiry.problem.slice(0, 300)}${inquiry.problem.length > 300 ? '...' : ''}_`
-  ].join('\n');
-
-  return new Promise((resolve) => {
-    const postData = JSON.stringify({
-      chat_id: chatId,
-      text: msg,
-      parse_mode: 'Markdown'
-    });
-
-    const req = https.request({
-      hostname: 'api.telegram.org',
-      port: 443,
-      path: `/bot${token}/sendMessage`,
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'Content-Length': Buffer.byteLength(postData)
-      },
-      timeout: 4000
-    }, (res) => {
-      resolve(res.statusCode === 200);
-    });
-
-    req.on('error', () => resolve(false));
-    req.on('timeout', () => { req.destroy(); resolve(false); });
-    req.write(postData);
-    req.end();
-  });
 }
 
 // Dispatch optional Generic Webhook notification
@@ -444,7 +400,7 @@ async function handler(req, res) {
   // 2. Notifications: Trigger only AFTER successful storage, isolated in non-blocking try-catch
   try {
     await Promise.allSettled([
-      dispatchTelegramNotification(record),
+      notifyLead(record),
       dispatchWebhookNotification(record)
     ]);
   } catch (notifErr) {
