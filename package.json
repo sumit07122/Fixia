@@ -1,15 +1,15 @@
 {
   "name": "fixia-website",
   "version": "1.0.0",
-  "description": "FIXIA — Digital Engineering Agency for Purpose-Built Business Software",
+  "description": "FIXIA studio website",
   "private": true,
   "engines": {
     "node": ">=18.0.0"
   },
   "scripts": {
     "start": "node serve.js",
-    "test": "node scripts/check-inline-js.js",
-    "test:security": "node scratch/test_security_phase4a.js"
+    "test": "node src/build.js --check && node scripts/check-inline-js.js && node scripts/check-links.js",
+    "pages": "node src/build.js"
   },
   "dependencies": {
     "@neondatabase/serverless": "^0.10.4"

@@ -71,7 +71,7 @@
     // 1. Live demo links clicked
     document.addEventListener('click', e => {
       const liveBtn = e.target.closest('a[href^="http"]');
-      if (liveBtn && (liveBtn.classList.contains('bf-live-pill') || liveBtn.textContent.includes('Live Site') || liveBtn.textContent.includes('Visit Live Site'))) {
+      if (liveBtn && liveBtn.classList.contains('bf-live-pill')) {
         track('live_demo_clicked', { url: liveBtn.getAttribute('href') });
       }
     });

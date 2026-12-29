@@ -75,7 +75,7 @@ jobs:
           node -e "
             const fs = require('fs');
             const { execSync } = require('child_process');
-            const files = ['app.js', 'polish.js', 'analytics.js', 'ideas-data.js', 'serve.js', 'api/inquiry.js', 'api/generate-ideas.js', 'api/generate-solution.js'];
+            const files = ['analytics.js', 'ideas-data.js', 'serve.js', 'api/inquiry.js', 'api/generate-ideas.js', 'api/generate-solution.js', ...fs.readdirSync('js').map(f => 'js/' + f)];
             for (const f of files) {
               if (fs.existsSync(f)) {
                 try {
@@ -91,6 +91,12 @@ jobs:
 
       - name: Check Inline HTML Scripts
         run: node scripts/check-inline-js.js
+
+      - name: Check Generated Pages Match Source
+        run: node src/build.js --check
+
+      - name: Check Internal Links
+        run: node scripts/check-links.js
 
       # -------------------------------------------------------------
       # 4. CRITICAL HTML & ASSET CHECK

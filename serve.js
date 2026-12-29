@@ -42,6 +42,8 @@ const MIME = {
   '.js': 'application/javascript; charset=utf-8',
   '.json': 'application/json; charset=utf-8',
   '.png': 'image/png',
+  '.webp': 'image/webp',
+  '.woff2': 'font/woff2',
   '.jpg': 'image/jpeg',
   '.jpeg': 'image/jpeg',
   '.svg': 'image/svg+xml',
@@ -79,6 +81,13 @@ function handleRequest(req, res) {
     return res.end('404 Not Found');
   }
   
+  // Same redirects as vercel.json for the old case study address
+  if (/^\/case-study-detail(\.html)?$/.test(reqPath)) {
+    const id = new URL(req.url, 'http://localhost').searchParams.get('id') || '';
+    res.writeHead(308, { Location: /^[a-z0-9-]+$/.test(id) ? '/work/' + id : '/work' });
+    return res.end();
+  }
+
   let filePath = path.join(ROOT, reqPath);
   
   // Security: prevent path traversal
@@ -105,8 +114,8 @@ function handleRequest(req, res) {
 
     fs.readFile(filePath, (err, data) => {
       if (err) {
-        res.writeHead(500, { 'Content-Type': 'text/plain' });
-        res.end('500 Internal Server Error');
+        res.writeHead(404, { 'Content-Type': 'text/html; charset=utf-8' });
+        res.end(fs.readFileSync(path.join(ROOT, '404.html')));
         return;
       }
       res.writeHead(200, {
@@ -117,7 +126,7 @@ function handleRequest(req, res) {
         'X-Frame-Options': 'SAMEORIGIN',
         'Referrer-Policy': 'strict-origin-when-cross-origin',
         'Permissions-Policy': 'camera=(), microphone=(), geolocation=(), browsing-topics=()',
-        'Content-Security-Policy': "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https:; connect-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self';"
+        'Content-Security-Policy': "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https:; connect-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self';"
       });
       res.end(data);
     });

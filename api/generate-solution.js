@@ -60,7 +60,7 @@ function findIdeaById(id) {
 function synthesizeCuratedSolution(bizName, desc, resolvedIdeas, remainingIdeas) {
   const count = resolvedIdeas.length;
   const bizClean = bizName || 'Business';
-  const solutionName = `${bizClean} Unified Operations OS`;
+  const solutionName = `${bizClean} operations system`;
 
   // Synthesize System Overview
   const moduleNames = resolvedIdeas.map(i => i.title).join(', ');
@@ -71,7 +71,7 @@ function synthesizeCuratedSolution(bizName, desc, resolvedIdeas, remainingIdeas)
     mainBenefits: [
       `Eliminates double-entry and communication lag between floor staff and management`,
       `Prevents operational revenue leakage with automated digital tracking and audit logs`,
-      `Recovers an estimated 12–18 hours of weekly manual administrative paperwork`,
+      `Reduces repeated typing and manual paperwork`,
       `Provides the business owner with real-time operational visibility from anywhere via smartphone`
     ],
     whyModulesWorkTogether: `Each module directly feeds data to the next: customer interactions seamlessly trigger staff task queues, update live inventory balances, and record financial transactions without manual intervention.`
@@ -108,7 +108,7 @@ function synthesizeCuratedSolution(bizName, desc, resolvedIdeas, remainingIdeas)
       title: idea.title,
       softwareType: idea.softwareType,
       purpose: idea.oneLiner,
-      features: idea.features || ['Real-time sync', 'Offline resilience', 'Zero per-user fees'],
+      features: idea.features || ['Shared, current records', 'Simple screens for staff', 'No charge per user'],
       dataManaged,
       connectsTo
     };
@@ -178,15 +178,15 @@ function synthesizeCuratedSolution(bizName, desc, resolvedIdeas, remainingIdeas)
     title: 'Owner Nightly Reconciliation & Reporting',
     actor: 'Business Owner',
     action: `Cash drawer reconciles against digital sales, staff expenses, and inventory usage.`,
-    systemResponse: `Executive summary dispatched to owner's WhatsApp at shift close with zero accounting discrepancies.`
+    systemResponse: `Executive summary dispatched to owner's WhatsApp at shift close.`
   });
 
   // Suggested Dashboard Widgets
   const dashboard = {
     overviewKpis: [
       { label: 'TODAY\'S REVENUE', value: 'Live Counter', note: 'Split by UPI, Cash & Online' },
-      { label: 'ACTIVE WORKLOAD', value: `${count} Modules Online`, note: '0ms Latency Synchronization' },
-      { label: 'SYSTEM HEALTH', value: '100% Operational', note: 'Offline-Resilient Cloud Engine' }
+      { label: 'ACTIVE WORKLOAD', value: `${count} Modules Online`, note: 'Work in progress right now' },
+      { label: 'SYSTEM HEALTH', value: 'Example', note: 'Alerts when something needs attention' }
     ],
     pendingTasks: [
       '3 Inventory items nearing safety reorder thresholds',

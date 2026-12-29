@@ -4,7 +4,7 @@ const path = require('path');
 const vm = require('vm');
 
 const root = path.join(__dirname, '..');
-const pages = fs.readdirSync(root).filter((f) => f.endsWith('.html'));
+const pages = [...fs.readdirSync(root), ...fs.readdirSync(path.join(root, 'work')).map((f) => 'work/' + f)].filter((f) => f.endsWith('.html'));
 const scriptTag = /<script\b([^>]*)>([\s\S]*?)<\/script>/gi;
 
 let checked = 0;
