@@ -2022,7 +2022,7 @@ footer {
   }
   
   body {
-    padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px)) !important;
+    padding-bottom: calc(136px + env(safe-area-inset-bottom, 0px)) !important;
   }
   
   .solution-dock {
