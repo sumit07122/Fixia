@@ -1,0 +1,6 @@
+<!doctype html><meta charset=utf8>
+<link rel=stylesheet href=node_modules/@fontsource/poppins/700.css><link rel=stylesheet href=node_modules/@fontsource/poppins/800.css><link rel=stylesheet href=node_modules/@fontsource/poppins/900.css>
+<style id=s></style><script type=importmap>{"imports":{"three":"./node_modules/three/build/three.module.js","three/examples/":"./node_modules/three/examples/"}}</script>
+<canvas id=c></canvas><div id=ui></div>
+<script type=module>import {css} from './engine.js';s.textContent=css;const tl=await(await fetch('timeline.json')).json();
+await Promise.all([700,800,900].map(w=>document.fonts.load(w+' 40px Poppins','A₹')));const S=await import('./scene.js');await S.build(c,tl);window.frame=S.frame;window.ready=1</script>
