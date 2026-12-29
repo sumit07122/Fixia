@@ -176,7 +176,7 @@ footer .base{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-betw
 @media(max-width:600px){footer .cols>:nth-child(n){grid-column:span 6}}
 
 /* project pages */
-.meta{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:22px var(--gap)}.meta div{grid-column:span 3}.meta dt{color:var(--dim)}.meta dd{font-weight:600}
+.meta{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:22px var(--gap)}.meta div{grid-column:span 3}.meta dt{color:var(--dim)}.meta dd{font-weight:600;overflow-wrap:anywhere}
 @media(max-width:860px){.meta div{grid-column:span 6}}
 .duo{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--gap);align-items:end}.duo img:first-child{grid-column:1/10;width:100%}.duo img:last-child{grid-column:10/13;width:100%;aspect-ratio:9/18;object-fit:cover;object-position:top}
 @media(max-width:600px){.duo img:first-child{grid-column:1/-1}.duo img:last-child{grid-column:4/10}}

@@ -21,14 +21,14 @@ const services = [
     lede: 'When registers and spreadsheets stop keeping up, we build one tool that matches how your day really runs.',
     make: [['Billing and POS', 'Fast counters, clear bills, daily totals.'], ['Stock and orders', 'Know what you have and what to reorder.'], ['Staff and tasks', 'Who does what, and what is finished.'], ['Reports', 'The few numbers you need, always current.']],
     fit: ['Records live in registers, chats and several spreadsheets.', 'Closing the day takes too long.', 'Off-the-shelf software makes you work its way.'],
-    proof: ['oneshot'], wa: 'I want to discuss custom software for my business.' },
+    proof: ['pradeep-portal', 'oneshot'], wa: 'I want to discuss custom software for my business.' },
   { slug: 'saas', form: 'saas', name: 'SaaS platforms', title: 'SaaS platform development', type: 'custom',
     line: 'Your product idea, built for many customers from the first version.',
     h1: 'From product idea to first users.',
     lede: 'We help you shape a software product, build the first useful version and prepare it to grow.',
     make: [['Product planning', 'Decide what the first version must do, and what can wait.'], ['Accounts and teams', 'Sign-up, roles and separate data for each customer.'], ['Plans and payments', 'Subscriptions and invoices through a payment provider.'], ['Admin tools', 'See customers, usage and support requests.']],
     fit: ['You know an industry well and see a gap.', 'You have an internal tool other businesses would pay for.', 'You need a working product, not a slide deck.'],
-    proof: ['oneshot'], wa: 'I want to discuss building a SaaS product.' },
+    proof: ['fixia-gms'], wa: 'I want to discuss building a SaaS product.' },
   { slug: 'ai', form: 'ai', name: 'AI solutions', title: 'AI solutions for business', type: 'custom',
     line: 'AI for the slow, repeated work, with a person in control.',
     h1: 'AI with a job to do.',
@@ -56,7 +56,7 @@ const services = [
     lede: 'For businesses with several teams or branches, we connect the daily work so everyone sees the same, current information.',
     make: [['Branches', 'Compare locations and move stock between them.'], ['Roles', 'Staff see their work. Owners see everything.'], ['Accounts', 'Sales, expenses and dues in one ledger.'], ['Step-by-step rollout', 'Start with one team, then add the next.']],
     fit: ['Each branch keeps its own records.', 'Month-end means chasing people for numbers.', 'Several tools hold different versions of the truth.'],
-    proof: ['oneshot'], wa: 'I want to discuss a business management system.' },
+    proof: ['oneshot', 'pradeep-portal'], wa: 'I want to discuss a business management system.' },
 ];
 
 // Only what can be seen on the live projects. No figures or quotes without proof.
@@ -71,11 +71,21 @@ const projects = [
     need: 'Flexora sells two moods, everyday comfort and training. The store had to give each its own space without splitting the brand.',
     did: 'We built an editorial storefront with large photography and clear routes into each collection.',
     parts: [['Two collections', 'Luxury casual and gymwear, each with its own entry.'], ['Lookbook layout', 'Photography leads and the interface stays quiet.'], ['Product browsing', 'Categories for jackets, tees and performance wear.'], ['Athlete Zone', 'A space for the community around the brand.']] },
+  { id: 'pradeep-portal', ground: '#12304f', ink: '#fff', name: 'Pradeep Portal', url: 'https://app.pradeepclasses.in/', sector: 'Education', kind: 'Management system',
+    line: 'Attendance, tests, homework and fees for a coaching institute, in one portal.',
+    need: 'A coaching institute runs on daily details: who came, what was taught, how each test went and which fees are paid. Parents want to see it too, without calling.',
+    did: 'We built a management system for Pradeep Classes, alongside their website. Staff, students and parents sign in to the same portal, and each sees what they need.',
+    parts: [['Attendance', 'A monthly register for each batch, with a message to parents.'], ['Weekly tests', 'Scores by chapter, so weak topics show up early.'], ['Class diary', 'Homework and lesson notes for the day.'], ['Fees and receipts', 'Paid fees with a digital receipt.'], ['Batches and admissions', 'Timings, open batches and demo class requests.'], ['Install as an app', 'Works from the phone’s home screen.']] },
   { id: 'balaji-properties', ground: '#c19a57', ink: '#0b1020', name: 'Balaji Properties', url: 'https://balajipropertiess.vercel.app/', sector: 'Real estate', kind: 'Property website',
     line: 'Plots, flats and land in Mathura and Vrindavan, easier to search and compare.',
     need: 'Property buyers start with a place, a type and a budget. The site needed to start there too.',
     did: 'We built a property site with search at the front and a simple way to book a conversation.',
     parts: [['Property search', 'Filter by location, type and budget.'], ['Categories', 'Villas, penthouses, land and plots.'], ['Consultations', 'Ask for a call with an advisor.'], ['Gallery and articles', 'More context for buyers from other cities.']] },
+  { id: 'fixia-gms', ground: '#0b3a29', ink: '#fff', name: 'FIXIA GMS', url: 'https://gms.fixia.in/', sector: 'Gyms', kind: 'Our own product',
+    line: 'Members, fees, renewals and attendance for gyms, in one simple app.',
+    need: 'Gym owners spend their evenings chasing fees and checking registers. We wanted one app that says who to call, who paid and who has stopped coming.',
+    did: 'We designed, built and run FIXIA GMS ourselves. Owners open it in the morning and see the day’s work. Members get their own app from a link.',
+    parts: [['Renewals', 'Plans that end soon, with a ready-written WhatsApp reminder.'], ['Payments', 'Fees go straight to the gym’s own UPI.'], ['Member app', 'Card, days left, workouts and receipts.'], ['Attendance', 'GPS check-in at the door.'], ['Team logins', 'Reception, managers and trainers see only what they need.'], ['Branches', 'More than one location in the same account.']] },
   { id: 'matrix-gym', ground: '#c6f806', ink: '#0b0d05', name: 'The Matrix Gym', url: 'https://www.matrixgym.in/', sector: 'Fitness', kind: 'Brand website',
     line: 'A loud, high-contrast site for a gym that takes training seriously.',
     need: 'The gym had a strong character on the floor and needed the same energy online.',
@@ -98,9 +108,9 @@ const projects = [
     parts: [['Hindi and English', 'Switch the language from any page.'], ['Courses', 'Navodaya, Sainik School and foundation batches.'], ['Results and faculty', 'Who teaches, and how students did.'], ['Admissions', 'A clear enquiry route for new families.']] },
 ];
 
-// FIXIA's own product. Facts come from its public page: fixia-gms.vercel.app
+// FIXIA's own product. Facts come from its public page: gms.fixia.in
 const gym = {
-  name: 'FIXIA GMS', url: 'https://fixia-gms.vercel.app/', trial: 'https://fixia-gms.vercel.app/auth/signup',
+  name: 'FIXIA GMS', url: 'https://gms.fixia.in/', trial: 'https://gms.fixia.in/auth/signup',
   screens: [['today', 'Today', 'Who is in, what came in, who to call'], ['renewals', 'Renewals', 'Plans that end soon'], ['payments', 'Payments', 'Fees to your own UPI'], ['member', 'Member app', 'Card, days left and check-in'], ['workout', 'Workouts', 'Plans from the trainer']],
   points: [['See who to call', 'Plans ending soon, fees owed and payments to confirm, ready each morning.'], ['Fees go to your UPI', 'FIXIA never holds the money and takes no cut.'], ['An app for every member', 'It opens from a link, so there is nothing to install from a store.'], ['Logins for the team', 'Reception, managers and trainers see only what they need.']],
   plans: [['Starter', '₹999', 'Up to 150 members, 1 branch'], ['Growth', '₹1,499', 'Up to 500 members, 2 branches'], ['Pro', '₹2,499', 'Up to 1,500 members, 5 branches']],

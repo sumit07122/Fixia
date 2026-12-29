@@ -19,7 +19,7 @@ module.exports = [{
 
 <section class="sec" id="work" style="padding-bottom:clamp(40px,6vw,90px)"><div class="head" style="margin:0"><h2 class="d1">Live right now</h2><p class="lede dim">Real sites we built. Keep scrolling and look inside.</p></div></section>
 ${scenes(projects.slice(0, 4))}
-<section class="sec dark"><div class="head" style="margin:0"><h2 class="d2">Three more where those came from</h2><p><a class="btn" href="/work">See all the work</a></p></div></section>
+<section class="sec dark"><div class="head" style="margin:0"><h2 class="d2">Five more where those came from</h2><p><a class="btn" href="/work">See all the work</a></p></div></section>
 
 <section class="mess" id="mess"><div class="pin"><div class="txt"><h2 class="d1">Same business. Less mess.</h2><p class="lede dim">Scroll to clean it up.</p><div class="chips" id="pick" role="group" aria-label="Choose a business"></div></div>
   <div class="desk"><div class="app" id="app"><div class="top"><b id="biz"></b><span class="count"><i></i><span id="left"></span></span></div><div id="rows"></div></div></div></div></section>
