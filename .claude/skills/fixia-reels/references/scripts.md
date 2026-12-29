@@ -36,4 +36,8 @@ Write for the ear: 6–9 words a line, one thought, spoken Hinglish. Read it alo
 
 ## Endings
 
-Ask for a number, a name or a one-word vote. Then one quiet line for buyers: "Gym app chahiye? DM: GYM". Promise a PDF or setup by DM only when it exists and someone will send it.
+One ask per reel: a number, a name or a one-word vote. The DM keyword for buyers goes in the caption. Promise a PDF or setup by DM only when it exists and someone will send it.
+
+## Topics that beat their own channel
+
+From 103 public Shorts on four channels, ranked by views against each channel's own median: IRCTC RAC (73x), Uber design (33x), UPI design (27x), the ATM refund story (12x), Tatkal booking (10x), Fastag (4x). The pattern is an everyday Indian system or an exact rupee amount, explained through a story. Tie FIXIA topics to something people already use, then land on the business lesson.

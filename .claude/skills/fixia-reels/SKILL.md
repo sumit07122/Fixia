@@ -47,9 +47,9 @@ Reach clue: at the time of study, the most viewed samples were B and C (about 57
 - **Change something every 1–2 s**: world colour, camera, character, or a slam. Colour changes signal a new thought.
 - **One idea on screen.** One title or tile, one or two characters, one or two emoji. Captions show 1–3 words at a time.
 - **Every noun gets a picture** at the moment it is spoken. "Salary" shows money flying off, not a talking head.
-- **Safe area**: titles at y 200–450, captions near y 1290, nothing important below y 1580 or at the right edge below y 1000. Instagram covers those.
+- **Safe area**: keep all text between y 230 and y 1440, and keep the right 230 px clear of small text. Instagram's buttons, audio strip and caption cover the rest. Titles sit at y 235–450, captions near y 1290. Show the FIXIA pill only at the end.
 - **Faces carry the comedy**: exaggerate brows, eyes and arms; make the listener react.
-- **End with a question people can answer in one word or number**, then the DM keyword. Comments spread a reel; a sales line does not.
+- **End with one ask**: a question people can answer in one word or number. Put the DM keyword in the caption, not on screen, because two asks weaken both.
 - **Loop**: let the last line connect back to the first.
 
 ## Truth rules
