@@ -2,66 +2,49 @@
 
 Welcome to the official repository for **FIXIA** (`www.fixia.in`).
 
-FIXIA is an engineering and design studio building custom software, web platforms, Android applications, and ERP business systems for growing businesses and enterprises.
+FIXIA is an independent technology studio that designs and builds websites, business software, SaaS platforms, AI tools and automation.
 
 ---
 
-## 1. Project Overview
+## 1. Overview
 
-This repository contains the production static web application and serverless inquiry endpoints powering FIXIA.
+The FIXIA studio website: static pages, plain CSS and JavaScript, and three
+serverless functions on Vercel. No framework and no runtime libraries in the
+browser. The design direction is in [docs/design/future-form.md](docs/design/future-form.md).
 
-### Core Architecture
-- **Frontend:** Semantic HTML5, modern CSS3 (with responsive layouts, micro-interactions, and dark aesthetic), vanilla JavaScript (ES2022).
-- **Interactive Tools:**
-  - **Dynamic Cost Calculator:** Interactive project estimator across mobile, web, and custom ERP dimensions (`calculator.html`).
-  - **AI Problem Brief & Solution Architect:** Real-time business problem generator and technical solution builder (`solution-builder.html`, `ideas.html`).
-  - **Dynamic Case Studies:** 7 real-world client case study deep-dives rendered dynamically from structured data (`projects_data.json`).
-- **Inquiry & Lead Engine:** Secure serverless handler (`api/inquiry.js`) supporting automated input sanitization, IP rate-limiting, and PostgreSQL persistence.
-- **Hosting & CDN:** Vercel Edge Platform with clean URL routing, security headers, and compression.
-
----
-
-## 2. Directory Structure
+## 2. Structure
 
 ```text
-├── api/                        # Serverless function endpoints
-│   ├── generate-ideas.js       # Business idea generator
-│   ├── generate-solution.js    # Solution blueprint architect
-│   └── inquiry.js              # Lead submission & storage handler
-├── assets/                     # Optimized visual assets & illustrations
-├── data/                       # Data schemas and local storage targets
-│   └── inquiries.json          # Persistent inquiry target
-├── logo/                       # Official FIXIA vector brand assets
-├── 404.html                    # Branded error page
-├── index.html                  # Main homepage
-├── calculator.html             # Project cost estimation engine
-├── solution-builder.html       # Solution architect tool
-├── projects_data.json          # Authoritative portfolio case studies
-├── serve.js                    # Local development HTTP server
-├── styles.css                  # Primary design system stylesheet
-├── polish.css                  # Typography and animation enhancements
-└── vercel.json                 # Vercel edge deployment configuration
+src/data.js        Services, projects, questions and contact details
+src/pages/         Page content
+src/layout.js      Shared head, navigation and footer
+src/build.js       Writes the HTML pages and sitemap.xml
+css/site.css       Design system
+js/form.js         The 3D block signature (WebGL2, no library)
+js/site.js         Navigation, reveals, service showcase
+js/*.js            Contact form, estimator, ideas, results, solution outline
+api/               inquiry, generate-ideas, generate-solution
+ideas-data.js      112 software ideas in 14 industries
 ```
 
----
-
-## 3. Local Development
-
-To run the FIXIA website locally without external build tools:
+The HTML files in the root and `work/` are generated. Edit `src/`, then run:
 
 ```bash
-# Clone the repository
-git clone https://github.com/sumit07122/Fixia.git
-cd Fixia
-
-# Start local server (binds to http://localhost:3000 and http://localhost:5000)
-node serve.js
+node src/build.js
 ```
 
-Or preview with any static HTTP server:
+## 3. Run and check
+
 ```bash
-npx serve .
+npm install
+node serve.js     # http://localhost:3000
+npm test          # pages up to date, inline scripts, internal links
 ```
+
+The contact form stores enquiries in PostgreSQL. Set `DATABASE_URL` in Vercel.
+Without it the form tells people it could not save and offers WhatsApp.
+Optional: `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID` for alerts, and
+`GEMINI_API_KEY` for AI-written ideas.
 
 ---
 
