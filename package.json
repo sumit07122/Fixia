@@ -8,7 +8,7 @@
   },
   "scripts": {
     "start": "node serve.js",
-    "test": "node scratch/test_master.js",
+    "test": "node scripts/check-inline-js.js",
     "test:security": "node scratch/test_security_phase4a.js"
   },
   "dependencies": {

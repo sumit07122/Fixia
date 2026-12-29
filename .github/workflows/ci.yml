@@ -89,6 +89,9 @@ jobs:
             }
           "
 
+      - name: Check Inline HTML Scripts
+        run: node scripts/check-inline-js.js
+
       # -------------------------------------------------------------
       # 4. CRITICAL HTML & ASSET CHECK
       # -------------------------------------------------------------

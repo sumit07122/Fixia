@@ -762,9 +762,6 @@
     document.getElementById('loadingSub').textContent = `Formulating tailored blueprints for "${biz}"...`;
 
     try {
-      const res = await fetch(`/api/generate-ideas?biz=${encodeURIComponent(biz)}&desc=${encodeURIComponent(desc)}`, {
-        method: 'GET',
-        headers: { 'Accept': 'application/json' }
       const res = await fetch('/api/generate-ideas', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
@@ -1087,7 +1084,6 @@
       .replace(/&/g, '&amp;')
       .replace(/</g, '&lt;')
       .replace(/>/g, '&gt;')
-      .replace(/"/g, '&quot;');
       .replace(/"/g, '&quot;')
       .replace(/'/g, '&#39;');
   }
