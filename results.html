@@ -318,7 +318,7 @@
   bottom: 1.5rem;
   left: 0;
   right: 0;
-  z-index: 900;
+  z-index: 1001;
   padding: 0 clamp(1rem, 3vw, 2.5rem);
   pointer-events: none;
   animation: pin 0.35s var(--ease) both;
@@ -391,6 +391,11 @@
   align-items: center;
   gap: 0.6rem;
   margin-left: auto;
+}
+
+@media (max-width: 640px) {
+  .dock-actions { width: 100%; flex-wrap: wrap; margin-left: 0; }
+  #dockBuildBtn { width: 100%; justify-content: center; order: -1; }
 }
 
 /* Card Selection Toggle */
@@ -856,7 +861,7 @@
     const dockWaBtn = document.getElementById('dockWaBtn');
     if (dockWaBtn) {
       const titles = Array.from(selectedIdeas.values()).map(x => x.title).join(', ');
-      const waText = `Hi FIXIA! I selected ${count} software idea(s) for my ${businessType || 'business'}: ${titles}. I would like to discuss building this.`;
+      const waText = `Hi FIXIA! I selected ${count} software idea(s) for my ${(currentData && currentData.business) || 'business'}: ${titles}. I would like to discuss building this.`;
       dockWaBtn.href = `https://wa.me/917017936338?text=${encodeURIComponent(waText)}`;
     }
   }

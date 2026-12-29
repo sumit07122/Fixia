@@ -1005,7 +1005,7 @@
   });
 
   function populateAddModulesList(filterText = '') {
-    if (typeof FIXIA_IDEAS_DATABASE === 'undefined') {
+    if (typeof INDUSTRIES_DATA === 'undefined') {
       addModulesList.innerHTML = '<p style="color:var(--mute)">No catalog available.</p>';
       return;
     }
@@ -1013,7 +1013,7 @@
     const search = filterText.toLowerCase().trim();
     const available = [];
 
-    FIXIA_IDEAS_DATABASE.forEach(ind => {
+    INDUSTRIES_DATA.forEach(ind => {
       ind.ideas.forEach(idea => {
         if (!activeIdeaIds.includes(idea.id)) {
           if (!search || idea.title.toLowerCase().includes(search) || ind.name.toLowerCase().includes(search) || idea.oneLiner.toLowerCase().includes(search)) {
